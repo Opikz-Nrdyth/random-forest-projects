@@ -1,0 +1,267 @@
+{% extends "layout.html" %} {% block content %}
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+/>
+<link rel="stylesheet" href="/static/css/lab.css" />
+<section class="container mx-auto px-3 sm:px-4 max-w-4xl">
+  <div
+    class="glass p-5 sm:p-6 md:p-8 lg:p-12 rounded-lg border border-emerald-500/20 shadow-2xl relative z-10"
+  >
+    <!-- Header -->
+    <div class="text-center mb-6 sm:mb-8 md:mb-10 relative z-20">
+      <div
+        class="inline-block p-3 sm:p-4 bg-emerald-500/10 rounded-full mb-3 sm:mb-4"
+      >
+        <i
+          class="fas fa-microscope text-2xl sm:text-3xl md:text-4xl text-emerald-400"
+        ></i>
+      </div>
+      <h2
+        class="text-2xl sm:text-3xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-white to-emerald-300 bg-clip-text text-transparent px-2"
+      >
+        DIAGNOSTIC LAB
+      </h2>
+      <p
+        class="text-gray-500 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm sm:text-base"
+      >
+        <i class="fas fa-robot text-emerald-500/50"></i>
+        <span>Analisis Morfologi Daun Berbasis Random Forest</span>
+      </p>
+      <div
+        class="mt-2 sm:mt-3 inline-block px-2 sm:px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20"
+      >
+        <span
+          class="text-[8px] sm:text-[10px] text-emerald-400 uppercase tracking-widest font-bold"
+        >
+          Intelligence Level: <span id="systemAccuracy">0</span>%
+        </span>
+      </div>
+    </div>
+
+    <form id="uploadForm" class="space-y-6 sm:space-y-8 relative z-20">
+      <div
+        class="drop-zone border-2 border-dashed border-gray-700 rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-12 lg:p-16 text-center transition cursor-pointer"
+        id="drop-zone"
+      >
+        <input type="file" id="fileInput" class="hidden" accept="image/*" />
+        <div class="drop-zone-icon text-4xl sm:text-5xl mb-3 sm:mb-4">
+          <i class="fas fa-cloud-upload-alt text-emerald-400"></i>
+        </div>
+        <p class="text-gray-400 text-base sm:text-lg mb-2 px-2" id="file-label">
+          Pilih atau Drag sampel daun di sini
+        </p>
+        <p class="text-[10px] sm:text-xs text-gray-600">
+          <i class="fas fa-info-circle mr-1"></i>
+          Format: JPG, PNG (Maks. 10MB)
+        </p>
+      </div>
+
+      <!-- Terminal info sebelum upload -->
+      <div class="terminal-line text-xs sm:text-sm mb-1 sm:mb-2">
+        <span class="terminal-prompt">$</span>
+        <span class="text-gray-500">System ready for analysis...</span>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white py-4 sm:py-5 rounded-xl sm:rounded-2xl font-bold text-lg sm:text-xl hover:from-emerald-500 hover:to-emerald-400 transition-all uppercase tracking-wider shadow-lg hover:shadow-emerald-500/25"
+      >
+        <i class="fas fa-flask mr-2"></i>
+        Mulai Analisis
+      </button>
+    </form>
+
+    <!-- Loading dengan progress bar -->
+    <div id="loading" class="hidden mt-8 sm:mt-10 text-center">
+      <div class="scanning-container">
+        <div
+          class="flex items-center justify-center gap-2 sm:gap-3 mb-4 sm:mb-6"
+        >
+          <i
+            class="fas fa-sync-alt fa-spin text-emerald-500 text-xl sm:text-2xl"
+          ></i>
+          <span
+            class="scanning-text font-mono tracking-widest text-xs sm:text-sm"
+          >
+            SCANNING TEXTURE PATHOLOGY...
+          </span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="scanning-bar mb-3 sm:mb-4">
+          <div class="scanning-progress"></div>
+        </div>
+
+        <!-- Terminal log simulasi -->
+        <div class="text-left space-y-1 text-[10px] sm:text-xs font-mono">
+          <div class="terminal-line">
+            <span class="terminal-prompt">></span>
+            <span class="text-gray-600">Initializing neural network...</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">></span>
+            <span class="text-gray-600">Extracting leaf features...</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">></span>
+            <span class="text-gray-600">Comparing with database...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warning Area (akan diisi oleh JavaScript) -->
+    <div id="warningArea" class="hidden mt-6 sm:mt-8"></div>
+
+    <!-- Result Area  -->
+    <div
+      id="resultArea"
+      class="hidden mt-8 sm:mt-12 animate__animated animate__fadeIn"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
+        <!-- Preview Image -->
+        <div class="preview-container relative">
+          <img
+            id="previewImage"
+            class="w-full h-auto object-cover rounded-lg"
+            alt="Preview daun"
+          />
+          <div class="absolute top-2 sm:top-4 left-2 sm:left-4">
+            <span
+              class="disease-badge text-xs sm:text-sm px-2 sm:px-3 py-1"
+              id="resultBadge"
+            >
+              <i class="fas fa-check-circle mr-1"></i>
+              Terdeteksi
+            </span>
+          </div>
+        </div>
+
+        <!-- Result Details -->
+        <div class="space-y-4 sm:space-y-6">
+          <!-- Header result -->
+          <div>
+            <div
+              class="flex items-center gap-1 sm:gap-2 text-emerald-500 text-xs font-bold uppercase tracking-widest mb-1 sm:mb-2"
+            >
+              <i class="fas fa-dna"></i>
+              <span>Prediction Result:</span>
+            </div>
+            <h2
+              id="predictionResult"
+              class="text-2xl sm:text-3xl md:text-4xl font-black text-white italic mb-2 sm:mb-3 break-words"
+            >
+              --
+            </h2>
+
+            <!-- Confidence Meter -->
+            <div class="mb-3 sm:mb-4">
+              <div
+                class="flex justify-between text-[10px] sm:text-xs text-gray-500 mb-1"
+              >
+                <span>Confidence Level</span>
+                <span id="confidenceValue" class="text-emerald-400">0%</span>
+              </div>
+              <div class="confidence-meter h-1.5 sm:h-2">
+                <div
+                  class="confidence-fill"
+                  id="confidenceFill"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informasi detail dalam card -->
+          <div class="result-card p-3 sm:p-4">
+            <div class="space-y-3 sm:space-y-4">
+              <div>
+                <h4
+                  class="text-yellow-400 text-xs sm:text-sm font-bold uppercase flex items-center gap-1 sm:gap-2"
+                >
+                  <i class="fas fa-biohazard text-xs"></i>
+                  Penyebab:
+                </h4>
+                <p
+                  id="cause"
+                  class="text-gray-400 text-xs sm:text-sm pl-4 sm:pl-6 break-words"
+                >
+                  --
+                </p>
+              </div>
+              <div>
+                <h4
+                  class="text-emerald-400 text-xs sm:text-sm font-bold uppercase flex items-center gap-1 sm:gap-2"
+                >
+                  <i class="fas fa-clock"></i>
+                  Penanganan (Short-term):
+                </h4>
+                <p
+                  id="shortTerm"
+                  class="text-gray-400 text-xs sm:text-sm pl-4 sm:pl-6 break-words"
+                >
+                  --
+                </p>
+              </div>
+              <div>
+                <h4
+                  class="text-emerald-400 text-xs sm:text-sm font-bold uppercase flex items-center gap-1 sm:gap-2"
+                >
+                  <i class="fas fa-calendar-alt"></i>
+                  Strategi (Long-term):
+                </h4>
+                <p
+                  id="longTerm"
+                  class="text-gray-400 text-xs sm:text-sm pl-4 sm:pl-6 break-words"
+                >
+                  --
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Severity Meter -->
+          <div>
+            <div
+              class="flex justify-between text-[10px] sm:text-xs text-gray-500 mb-1"
+            >
+              <span>Tingkat Keparahan</span>
+              <span id="severityLevel" class="text-emerald-400">--</span>
+            </div>
+            <div class="confidence-meter h-1.5 sm:h-2">
+              <div
+                class="confidence-fill"
+                id="severityBar"
+                style="width: 0%"
+              ></div>
+            </div>
+            <div class="text-right text-[10px] sm:text-xs text-gray-600 mt-1">
+              <span id="severityPercentage">0%</span> area terinfeksi
+            </div>
+          </div>
+
+          <!-- Treatment Notes -->
+          <div
+            class="text-[10px] sm:text-xs text-emerald-500/70 italic"
+            id="treatmentNotes"
+          ></div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2 sm:gap-3 pt-1 sm:pt-2">
+            <button
+              class="action-button secondary text-xs sm:text-sm px-3 sm:px-4 py-2"
+              onclick="resetAnalysis()"
+            >
+              <i class="fas fa-redo-alt mr-1"></i>
+              Analisis Ulang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/static/js/script.js"></script>
+{% endblock %}

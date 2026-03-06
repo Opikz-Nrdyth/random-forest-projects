@@ -1,0 +1,296 @@
+{% extends "layout.html" %} {% block content %}
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+/>
+<link rel="stylesheet" href="/static/css/about.css" />
+
+<section class="container mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
+  <h2
+    class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-center px-2"
+  >
+    Dataset <span class="text-emerald-500">Encyclopedia</span>
+  </h2>
+  <p
+    class="text-center text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto px-4 text-sm sm:text-base"
+  >
+    Koleksi lengkap informasi tentang penyakit tanaman padi dan kondisi sehat,
+    dilengkapi dengan nama ilmiah dan karakteristik masing-masing.
+  </p>
+
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 px-2 sm:px-0"
+  >
+    <!-- 1. Bacterial Leaf Blight -->
+    <div
+      class="encyclopedia-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl card-bacterial"
+    >
+      <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+        <div class="card-icon flex-shrink-0">
+          <i class="fas fa-bacteria"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2"
+          >
+            <h3
+              class="text-lg sm:text-xl font-bold truncate"
+              style="color: var(--card-accent)"
+            >
+              Bacterial Leaf Blight
+            </h3>
+            <span class="disease-badge inline-block w-fit text-xs px-2 py-1"
+              >Bakteri</span
+            >
+          </div>
+          <p class="scientific-name text-xs sm:text-sm truncate">
+            Xanthomonas oryzae
+          </p>
+        </div>
+      </div>
+      <div
+        class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed"
+      >
+        <p>
+          Bacterial leaf blight adalah penyakit tanaman yang disebabkan oleh
+          bakteri patogen, biasanya dari genus Xanthomonas. Penyakit ini umum
+          menyerang tanaman padi dan beberapa jenis tanaman lainnya, menyebabkan
+          kerusakan serius pada daun yang bisa mengganggu proses fotosintesis.
+        </p>
+        <p class="hidden sm:block">
+          Penyakit ini disebabkan oleh bakteri yang masuk ke jaringan daun
+          melalui luka, stomata, atau openings alami lainnya pada tanaman.
+          Kondisi lingkungan yang lembap dan suhu hangat sangat mendukung
+          pertumbuhan dan penyebaran bakteri ini.
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Brown Spot -->
+    <div
+      class="encyclopedia-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl card-brown-spot"
+    >
+      <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+        <div class="card-icon flex-shrink-0">
+          <i class="fas fa-circle-dot"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2"
+          >
+            <h3
+              class="text-lg sm:text-xl font-bold truncate"
+              style="color: var(--card-accent)"
+            >
+              Brown Spot
+            </h3>
+            <span class="disease-badge inline-block w-fit text-xs px-2 py-1"
+              >Jamur</span
+            >
+          </div>
+          <p class="scientific-name text-xs sm:text-sm truncate">
+            Bipolaris oryzae
+          </p>
+        </div>
+      </div>
+      <div
+        class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed"
+      >
+        <p>
+          Brown spot adalah penyakit jamur yang menyerang daun padi, ditandai
+          dengan bercak coklat berbentuk oval atau bulat. Penyakit ini dapat
+          menyebabkan penurunan hasil panen yang signifikan jika tidak
+          dikendalikan dengan baik.
+        </p>
+        <p class="hidden sm:block">
+          Jamur ini berkembang dengan baik pada kondisi kelembaban tinggi dan
+          suhu hangat. Infeksi biasanya dimulai dari bibit yang terkontaminasi
+          atau sisa-sisa tanaman yang terinfeksi dari musim tanam sebelumnya.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3. Healthy -->
+    <div
+      class="encyclopedia-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl card-healthy"
+    >
+      <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+        <div class="card-icon flex-shrink-0">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2"
+          >
+            <h3
+              class="text-lg sm:text-xl font-bold truncate"
+              style="color: var(--card-accent)"
+            >
+              Healthy
+            </h3>
+            <span class="disease-badge inline-block w-fit text-xs px-2 py-1"
+              >Sehat</span
+            >
+          </div>
+          <p class="scientific-name text-xs sm:text-sm truncate">
+            Oryza sativa
+          </p>
+        </div>
+      </div>
+      <div
+        class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed"
+      >
+        <p>
+          Tanaman padi sehat menunjukkan daun berwarna hijau segar tanpa bercak,
+          klorosis, atau nekrosis. Pertumbuhan tanaman optimal dengan batang
+          yang kokoh dan sistem perakaran yang baik.
+        </p>
+        <p class="hidden sm:block">
+          Tanaman sehat memiliki ketahanan alami terhadap patogen dan mampu
+          berproduksi secara maksimal. Pemantauan rutin dan perawatan yang tepat
+          sangat penting untuk mempertahankan kondisi sehat tanaman padi.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4. Leaf Blast -->
+    <div
+      class="encyclopedia-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl card-leaf-blast"
+    >
+      <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+        <div class="card-icon flex-shrink-0">
+          <i class="fas fa-fire"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2"
+          >
+            <h3
+              class="text-lg sm:text-xl font-bold truncate"
+              style="color: var(--card-accent)"
+            >
+              Leaf Blast
+            </h3>
+            <span class="disease-badge inline-block w-fit text-xs px-2 py-1"
+              >Jamur</span
+            >
+          </div>
+          <p class="scientific-name text-xs sm:text-sm truncate">
+            Pyricularia oryzae
+          </p>
+        </div>
+      </div>
+      <div
+        class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed"
+      >
+        <p>
+          Leaf blast adalah salah satu penyakit paling destruktif pada padi yang
+          disebabkan oleh jamur Pyricularia oryzae. Gejala berupa bercak
+          berbentuk belah ketupat dengan ujung runcing, berwarna abu-abu di
+          tengah dengan tepi coklat.
+        </p>
+        <p class="hidden sm:block">
+          Penyakit ini menyebar cepat melalui spora yang terbawa angin. Serangan
+          parah dapat menyebabkan daun mati total dan gagal panen. Kelembaban
+          tinggi dan suhu sedang sangat mendukung perkembangan penyakit.
+        </p>
+      </div>
+    </div>
+
+    <!-- 5. Leaf Scald -->
+    <div
+      class="encyclopedia-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl card-leaf-scald"
+    >
+      <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+        <div class="card-icon flex-shrink-0">
+          <i class="fas fa-droplet"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2"
+          >
+            <h3
+              class="text-lg sm:text-xl font-bold truncate"
+              style="color: var(--card-accent)"
+            >
+              Leaf Scald
+            </h3>
+            <span class="disease-badge inline-block w-fit text-xs px-2 py-1"
+              >Jamur</span
+            >
+          </div>
+          <p class="scientific-name text-xs sm:text-sm truncate">
+            Rhynchosporium oryzae
+          </p>
+        </div>
+      </div>
+      <div
+        class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed"
+      >
+        <p>
+          Leaf scald ditandai dengan bercak besar berbentuk tidak teratur yang
+          dimulai dari ujung daun, berwarna abu-abu kehijauan hingga coklat
+          dengan tepi gelap. Jaringan daun yang terinfeksi tampak seperti
+          tersiram air panas.
+        </p>
+        <p class="hidden sm:block">
+          Penyakit ini umum ditemukan di daerah dengan curah hujan tinggi. Jamur
+          bertahan pada sisa-sisa tanaman dan menginfeksi daun baru melalui
+          percikan air hujan.
+        </p>
+      </div>
+    </div>
+
+    <!-- 6. Narrow Brown Spot -->
+    <div
+      class="encyclopedia-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl card-narrow-brown"
+    >
+      <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+        <div class="card-icon flex-shrink-0">
+          <i class="fas fa-grip-lines"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div
+            class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2"
+          >
+            <h3
+              class="text-lg sm:text-xl font-bold truncate"
+              style="color: var(--card-accent)"
+            >
+              Narrow Brown Spot
+            </h3>
+            <span class="disease-badge inline-block w-fit text-xs px-2 py-1"
+              >Jamur</span
+            >
+          </div>
+          <p class="scientific-name text-xs sm:text-sm truncate">
+            Cercospora oryzae
+          </p>
+        </div>
+      </div>
+      <div
+        class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed"
+      >
+        <p>
+          Narrow brown spot adalah penyakit daun yang disebabkan oleh jamur
+          Cercospora oryzae. Gejala berupa bercak coklat sempit dan panjang yang
+          sejajar dengan urat daun, biasanya berukuran 2-10 mm dengan warna
+          coklat kemerahan.
+        </p>
+        <p class="hidden sm:block">
+          Penyakit ini sering muncul pada tanaman yang mengalami defisiensi
+          nutrisi atau stres. Meskipun jarang menyebabkan kerusakan total,
+          infeksi berat dapat mengurangi luas daun efektif untuk fotosintesis.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="mt-8 sm:mt-12 text-center text-gray-500 text-xs sm:text-sm px-4">
+    <i class="fas fa-flask mr-2"></i>
+    Data berdasarkan penelitian dan observasi lapangan. Klik kartu untuk
+    informasi lebih detail.
+  </div>
+</section>
+{% endblock %}

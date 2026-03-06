@@ -1,0 +1,92 @@
+{% extends "layout.html" %} {% block content %}
+<section
+  class="container mx-auto px-4 sm:px-6 text-center animate__animated animate__fadeIn"
+>
+  <div
+    class="min-h-screen flex flex-col justify-center items-center py-16 sm:py-20 md:py-24"
+  >
+    <h1
+      class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 sm:mb-6 uppercase tracking-tighter px-2"
+    >
+      Precision <span class="text-gradient">Agriculture</span>
+    </h1>
+    <p
+      class="max-w-3xl mx-auto text-gray-400 text-base sm:text-lg md:text-xl mb-12 sm:mb-16 leading-relaxed animate-float px-4"
+    >
+      ForestaRice adalah platform analitik berbasis AI yang dirancang untuk
+      mendeteksi patogen pada tanaman padi dengan akurasi tinggi menggunakan
+      metode pembelajaran mesin tingkat lanjut.
+    </p>
+  </div>
+
+  <!-- Grid Cards -->
+  <div
+    class="grid grid-cols-1 gap-4 sm:gap-5 text-left pb-8 sm:pb-10 px-2 sm:px-0"
+  >
+    <!-- Card 1 -->
+    <div class="glass p-5 sm:p-8 md:p-10 rounded-lg">
+      <h3 class="text-xl sm:text-2xl font-bold text-emerald-400 mb-3 sm:mb-4">
+        Metode: Random Forest
+      </h3>
+      <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+        Random Forest adalah algoritma <i>machine learning</i> yang memukau
+        berkat kekuatannya dalam menggabungkan banyak keputusan sederhana
+        menjadi sebuah prediksi yang akurat. Metode ini menggunakan teknik
+        <b>bagging</b> atau <b>bootstrap aggregating</b>, yang berarti ia
+        membangun sejumlah pohon keputusan (decision trees) secara bersamaan,
+        masing-masing belajar dari sampel data yang berbeda secara acak dan
+        dengan pengembalian.
+      </p>
+      <p
+        class="text-gray-400 text-sm sm:text-base leading-relaxed mt-2 sm:mt-3"
+      >
+        Ketika harus memprediksi atau mengklasifikasikan data baru, Random
+        Forest akan mengumpulkan <i>“suara”</i> dari semua pohon yang telah
+        dibangun untuk klasifikasi, ia mengambil keputusan mayoritas kelas mana
+        yang paling banyak dipilih oleh pohon-pohon tersebut untuk regresi. ia
+        menghitung rata-rata prediksi dari seluruh pohon. Pendekatan ini sangat
+        efektif dalam mengurangi risiko <i>overfitting</i> masalah umum pada
+        pohon keputusan tunggal yang seringkali terlalu menyesuaikan diri pada
+        data pelatihan.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="glass p-5 sm:p-8 md:p-10 rounded-lg">
+      <h3 class="text-xl sm:text-2xl font-bold text-emerald-400 mb-3 sm:mb-4">
+        Mengapa memilih metode ini?
+      </h3>
+      <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+        Kami memilih Random Forest karena metode ini sangat handal dalam
+        menghadapi noise pada gambar, yang sering kali menjadi tantangan dalam
+        analisis visual. Selain itu, Random Forest mampu menangkap hubungan
+        non-linear yang kompleks antara fitur warna dan tekstur daun dengan
+        tingkat kestabilan yang tinggi, sehingga hasil klasifikasi menjadi lebih
+        akurat dan konsisten. Kombinasi keunggulan ini menjadikan Random Forest
+        solusi yang tepat untuk menangani data tanaman yang beragam dan penuh
+        variasi.
+      </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="glass p-5 sm:p-8 md:p-10 rounded-lg">
+      <h3 class="text-xl sm:text-2xl font-bold text-yellow-400 mb-3 sm:mb-4">
+        Keunggulan Algoritma
+      </h3>
+      <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+        Random forest memiliki keunggulan utama dibandingkan metode lain karena
+        kemampuannya menggabungkan banyak pohon keputusan secara bersamaan untuk
+        meminimalkan risiko overfitting, sehingga menghasilkan prediksi yang
+        lebih akurat dan stabil. Dengan proses pemilihan fitur secara acak dan
+        voting mayoritas antar pohon, random forest mampu menangani dataset yang
+        kompleks dan beragam dengan lebih baik, sekaligus menjaga fleksibilitas
+        dalam menghadapi data yang memiliki variabel yang saling berkorelasi.
+        Pendekatan ini membuat random forest sangat andal, bahkan ketika data
+        memiliki noise atau fitur yang tidak relevan, sehingga memberikan nilai
+        tambah yang signifikan dalam aplikasi machine learning yang membutuhkan
+        keandalan dan interpretasi yang cukup intuitif.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

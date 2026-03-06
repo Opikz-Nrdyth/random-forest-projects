@@ -1,0 +1,7 @@
+__pycache__/
+venv/
+virtualenv/
+uploads/
+static/uploads/
+dataset/
+tailwind.config.js
