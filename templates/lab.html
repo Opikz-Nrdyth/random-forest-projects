@@ -4,82 +4,96 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
 />
 <link rel="stylesheet" href="/static/css/lab.css" />
+
 <section class="container mx-auto px-3 sm:px-4 max-w-4xl">
   <div
-    class="glass p-5 sm:p-6 md:p-8 lg:p-12 rounded-lg border border-emerald-500/20 shadow-2xl relative z-10"
+    class="glass p-5 sm:p-6 md:p-8 lg:p-12 rounded-lg relative z-10"
+    style="border: 1px solid rgba(160, 98, 42, 0.25); box-shadow: 0 20px 60px rgba(160, 98, 42, 0.08);"
   >
     <!-- Header -->
     <div class="text-center mb-6 sm:mb-8 md:mb-10 relative z-20">
       <div
-        class="inline-block p-3 sm:p-4 bg-emerald-500/10 rounded-full mb-3 sm:mb-4"
+        class="inline-block p-3 sm:p-4 rounded-full mb-3 sm:mb-4"
+        style="background: rgba(160, 98, 42, 0.1);"
       >
         <i
-          class="fas fa-microscope text-2xl sm:text-3xl md:text-4xl text-emerald-400"
+          class="fas fa-microscope text-2xl sm:text-3xl md:text-4xl"
+          style="color: #a0622a;"
         ></i>
       </div>
       <h2
-        class="text-2xl sm:text-3xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-white to-emerald-300 bg-clip-text text-transparent px-2"
+        class="text-2xl sm:text-3xl font-bold mb-2 px-2"
+        style="color: #3d2b1f;"
       >
         DIAGNOSTIC LAB
       </h2>
       <p
-        class="text-gray-500 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm sm:text-base"
+        class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm sm:text-base"
+        style="color: #a08060;"
       >
-        <i class="fas fa-robot text-emerald-500/50"></i>
-        <span>Analisis Morfologi Daun Berbasis Random Forest</span>
+        <i class="fas fa-robot" style="color: rgba(160, 98, 42, 0.5);"></i>
+        <span>Analisis Morfologi Daun Berbasis Random Forest v2</span>
       </p>
       <div
-        class="mt-2 sm:mt-3 inline-block px-2 sm:px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20"
+        class="mt-2 sm:mt-3 inline-block px-3 py-1 rounded-full"
+        style="background: rgba(160,98,42,0.08); border: 1px solid rgba(160,98,42,0.2);"
       >
         <span
-          class="text-[8px] sm:text-[10px] text-emerald-400 uppercase tracking-widest font-bold"
+          class="text-[10px] uppercase tracking-widest font-bold"
+          style="color: #a0622a;"
         >
           Intelligence Level: <span id="systemAccuracy">0</span>%
         </span>
       </div>
     </div>
 
+    <!-- Upload Form -->
     <form id="uploadForm" class="space-y-6 sm:space-y-8 relative z-20">
       <div
-        class="drop-zone border-2 border-dashed border-gray-700 rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-12 lg:p-16 text-center transition cursor-pointer"
+        class="drop-zone border-2 border-dashed rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-12 text-center transition cursor-pointer flex flex-col items-center"
         id="drop-zone"
       >
         <input type="file" id="fileInput" class="hidden" accept="image/*" />
         <div class="drop-zone-icon text-4xl sm:text-5xl mb-3 sm:mb-4">
-          <i class="fas fa-cloud-upload-alt text-emerald-400"></i>
+          <i class="fas fa-cloud-upload-alt" style="color: #a0622a;"></i>
         </div>
-        <p class="text-gray-400 text-base sm:text-lg mb-2 px-2" id="file-label">
+        <p class="text-base sm:text-lg mb-2 px-2" style="color: #7a5a3a;" id="file-label">
           Pilih atau Drag sampel daun di sini
         </p>
-        <p class="text-[10px] sm:text-xs text-gray-600">
+        <p class="text-[10px] sm:text-xs" style="color: #a08060;">
           <i class="fas fa-info-circle mr-1"></i>
-          Format: JPG, PNG (Maks. 10MB)
+          Format: JPG, PNG (Maks. 16MB)
         </p>
       </div>
 
-      <!-- Terminal info sebelum upload -->
-      <div class="terminal-line text-xs sm:text-sm mb-1 sm:mb-2">
+      <div class="terminal-line text-xs sm:text-sm mb-1">
         <span class="terminal-prompt">$</span>
-        <span class="text-gray-500">System ready for analysis...</span>
+        <span style="color: #a08060;">
+          System ready — 59-feature extractor active...</span
+        >
       </div>
 
       <button
         type="submit"
-        class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white py-4 sm:py-5 rounded-xl sm:rounded-2xl font-bold text-lg sm:text-xl hover:from-emerald-500 hover:to-emerald-400 transition-all uppercase tracking-wider shadow-lg hover:shadow-emerald-500/25"
+        class="w-full text-white py-4 sm:py-5 rounded-xl sm:rounded-2xl font-bold text-lg sm:text-xl transition-all uppercase tracking-wider shadow-lg"
+        style="background: linear-gradient(to right, #7a4a28, #a0622a);"
+        onmouseover="this.style.background='linear-gradient(to right, #a0622a, #c8965a)'; this.style.boxShadow='0 0 30px rgba(160,98,42,0.3)'"
+        onmouseout="this.style.background='linear-gradient(to right, #7a4a28, #a0622a)'; this.style.boxShadow=''"
       >
         <i class="fas fa-flask mr-2"></i>
         Mulai Analisis
       </button>
     </form>
 
-    <!-- Loading dengan progress bar -->
+    <!-- Loading -->
     <div id="loading" class="hidden mt-8 sm:mt-10 text-center">
       <div class="scanning-container">
         <div
           class="flex items-center justify-center gap-2 sm:gap-3 mb-4 sm:mb-6"
         >
           <i
-            class="fas fa-sync-alt fa-spin text-emerald-500 text-xl sm:text-2xl"
+            class="fas fa-sync-alt fa-spin text-xl sm:text-2xl"
+            style="color: #a0622a;"
           ></i>
           <span
             class="scanning-text font-mono tracking-widest text-xs sm:text-sm"
@@ -87,81 +101,112 @@
             SCANNING TEXTURE PATHOLOGY...
           </span>
         </div>
-
-        <!-- Progress bar -->
         <div class="scanning-bar mb-3 sm:mb-4">
           <div class="scanning-progress"></div>
         </div>
-
-        <!-- Terminal log simulasi -->
         <div class="text-left space-y-1 text-[10px] sm:text-xs font-mono">
           <div class="terminal-line">
-            <span class="terminal-prompt">></span>
-            <span class="text-gray-600">Initializing neural network...</span>
+            <span class="terminal-prompt">></span
+            ><span style="color: #a08060;">
+              Extracting 59-dimensional feature vector...</span
+            >
           </div>
           <div class="terminal-line">
-            <span class="terminal-prompt">></span>
-            <span class="text-gray-600">Extracting leaf features...</span>
+            <span class="terminal-prompt">></span
+            ><span style="color: #a08060;">
+              Computing HSV histogram + LBP + GLCM...</span
+            >
           </div>
           <div class="terminal-line">
-            <span class="terminal-prompt">></span>
-            <span class="text-gray-600">Comparing with database...</span>
+            <span class="terminal-prompt">></span
+            ><span style="color: #a08060;">
+              Running Random Forest (300 trees)...</span
+            >
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Warning Area (akan diisi oleh JavaScript) -->
+    <!-- Warning Area -->
     <div id="warningArea" class="hidden mt-6 sm:mt-8"></div>
 
-    <!-- Result Area  -->
+    <!-- Result Area -->
     <div
       id="resultArea"
       class="hidden mt-8 sm:mt-12 animate__animated animate__fadeIn"
     >
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
-        <!-- Preview Image -->
-        <div class="preview-container relative">
-          <img
-            id="previewImage"
-            class="w-full h-auto object-cover rounded-lg"
-            alt="Preview daun"
-          />
-          <div class="absolute top-2 sm:top-4 left-2 sm:left-4">
-            <span
-              class="disease-badge text-xs sm:text-sm px-2 sm:px-3 py-1"
-              id="resultBadge"
+        <!-- Kiri: Gambar -->
+        <div class="space-y-4">
+          <div class="preview-container relative">
+            <img
+              id="previewImage"
+              class="w-full h-auto object-cover rounded-lg"
+              alt="Preview daun"
+            />
+            <div class="absolute top-2 sm:top-4 left-2 sm:left-4">
+              <span
+                class="disease-badge text-xs sm:text-sm px-2 sm:px-3 py-1"
+                id="resultBadge"
+              >
+                <i class="fas fa-check-circle mr-1"></i>Terdeteksi
+              </span>
+            </div>
+          </div>
+
+          <!-- Top-3 Prediksi -->
+          <div class="result-card p-3 sm:p-4">
+            <h4
+              class="text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"
+              style="color: #a08060;"
             >
-              <i class="fas fa-check-circle mr-1"></i>
-              Terdeteksi
-            </span>
+              <i class="fas fa-list-ol" style="color: #a0622a;"></i>
+              Top 3 Kemungkinan
+            </h4>
+            <div id="top3Container"></div>
           </div>
         </div>
 
-        <!-- Result Details -->
-        <div class="space-y-4 sm:space-y-6">
-          <!-- Header result -->
+        <!-- Kanan: Detail -->
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Nama penyakit + confidence -->
           <div>
             <div
-              class="flex items-center gap-1 sm:gap-2 text-emerald-500 text-xs font-bold uppercase tracking-widest mb-1 sm:mb-2"
+              class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-1"
+              style="color: #a0622a;"
             >
               <i class="fas fa-dna"></i>
               <span>Prediction Result:</span>
             </div>
             <h2
               id="predictionResult"
-              class="text-2xl sm:text-3xl md:text-4xl font-black text-white italic mb-2 sm:mb-3 break-words"
+              class="text-2xl sm:text-3xl font-black italic mb-2 break-words"
+              style="color: #3d2b1f;"
             >
               --
             </h2>
 
-            <!-- Confidence Meter -->
+            <!-- Low confidence warning -->
+            <div
+              id="lowConfidenceWarning"
+              class="hidden mb-2 px-3 py-2 rounded-lg"
+              style="background: rgba(200,150,90,0.1); border: 1px solid rgba(200,150,90,0.3);"
+            >
+              <p class="text-xs" style="color: #c8965a;">
+                <i class="fas fa-exclamation-triangle mr-1"></i>
+                Confidence rendah — coba foto dengan pencahayaan lebih baik atau
+                fokus lebih jelas.
+              </p>
+            </div>
+
+            <!-- Confidence bar -->
             <div class="mb-3 sm:mb-4">
               <div
-                class="flex justify-between text-[10px] sm:text-xs text-gray-500 mb-1"
+                class="flex justify-between text-[10px] sm:text-xs mb-1"
+                style="color: #a08060;"
               >
                 <span>Confidence Level</span>
-                <span id="confidenceValue" class="text-emerald-400">0%</span>
+                <span id="confidenceValue" style="color: #a0622a;">0%</span>
               </div>
               <div class="confidence-meter h-1.5 sm:h-2">
                 <div
@@ -170,64 +215,73 @@
                   style="width: 0%"
                 ></div>
               </div>
-            </div>
-          </div>
-
-          <!-- Informasi detail dalam card -->
-          <div class="result-card p-3 sm:p-4">
-            <div class="space-y-3 sm:space-y-4">
-              <div>
-                <h4
-                  class="text-yellow-400 text-xs sm:text-sm font-bold uppercase flex items-center gap-1 sm:gap-2"
+              <div class="text-right mt-1">
+                <span
+                  id="accuracyBadge"
+                  class="text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-widest"
+                  >--</span
                 >
-                  <i class="fas fa-biohazard text-xs"></i>
-                  Penyebab:
-                </h4>
-                <p
-                  id="cause"
-                  class="text-gray-400 text-xs sm:text-sm pl-4 sm:pl-6 break-words"
-                >
-                  --
-                </p>
-              </div>
-              <div>
-                <h4
-                  class="text-emerald-400 text-xs sm:text-sm font-bold uppercase flex items-center gap-1 sm:gap-2"
-                >
-                  <i class="fas fa-clock"></i>
-                  Penanganan (Short-term):
-                </h4>
-                <p
-                  id="shortTerm"
-                  class="text-gray-400 text-xs sm:text-sm pl-4 sm:pl-6 break-words"
-                >
-                  --
-                </p>
-              </div>
-              <div>
-                <h4
-                  class="text-emerald-400 text-xs sm:text-sm font-bold uppercase flex items-center gap-1 sm:gap-2"
-                >
-                  <i class="fas fa-calendar-alt"></i>
-                  Strategi (Long-term):
-                </h4>
-                <p
-                  id="longTerm"
-                  class="text-gray-400 text-xs sm:text-sm pl-4 sm:pl-6 break-words"
-                >
-                  --
-                </p>
               </div>
             </div>
           </div>
 
-          <!-- Severity Meter -->
+          <!-- Detail penyakit -->
+          <div class="result-card p-3 sm:p-4 space-y-3 sm:space-y-4">
+            <div>
+              <h4
+                class="text-xs font-bold uppercase flex items-center gap-2"
+                style="color: #c8965a;"
+              >
+                <i class="fas fa-biohazard text-xs"></i>Penyebab:
+              </h4>
+              <p
+                id="cause"
+                class="text-xs sm:text-sm pl-5 break-words"
+                style="color: #7a5a3a;"
+              >
+                --
+              </p>
+            </div>
+            <div>
+              <h4
+                class="text-xs font-bold uppercase flex items-center gap-2"
+                style="color: #a0622a;"
+              >
+                <i class="fas fa-clock"></i>Penanganan (Short-term):
+              </h4>
+              <p
+                id="shortTerm"
+                class="text-xs sm:text-sm pl-5 break-words"
+                style="color: #7a5a3a;"
+              >
+                --
+              </p>
+            </div>
+            <div>
+              <h4
+                class="text-xs font-bold uppercase flex items-center gap-2"
+                style="color: #a0622a;"
+              >
+                <i class="fas fa-calendar-alt"></i>Strategi (Long-term):
+              </h4>
+              <p
+                id="longTerm"
+                class="text-xs sm:text-sm pl-5 break-words"
+                style="color: #7a5a3a;"
+              >
+                --
+              </p>
+            </div>
+          </div>
+
+          <!-- Severity -->
           <div>
             <div
-              class="flex justify-between text-[10px] sm:text-xs text-gray-500 mb-1"
+              class="flex justify-between text-[10px] sm:text-xs mb-1"
+              style="color: #a08060;"
             >
               <span>Tingkat Keparahan</span>
-              <span id="severityLevel" class="text-emerald-400">--</span>
+              <span id="severityLevel" style="color: #a0622a;">--</span>
             </div>
             <div class="confidence-meter h-1.5 sm:h-2">
               <div
@@ -236,25 +290,38 @@
                 style="width: 0%"
               ></div>
             </div>
-            <div class="text-right text-[10px] sm:text-xs text-gray-600 mt-1">
+            <div class="text-right text-[10px] sm:text-xs mt-1" style="color: #a08060;">
               <span id="severityPercentage">0%</span> area terinfeksi
             </div>
           </div>
 
-          <!-- Treatment Notes -->
+          <!-- Urgent action badge -->
+          <div id="urgentAction" class="hidden">
+            <div
+              class="flex items-center gap-2 px-3 py-2 rounded-lg"
+              style="background: rgba(184,92,58,0.08); border: 1px solid rgba(184,92,58,0.25);"
+            >
+              <i class="fas fa-exclamation-circle text-sm" style="color: #b85c3a;"></i>
+              <span class="text-xs font-bold" style="color: #b85c3a;"
+                >Tindakan segera diperlukan!</span
+              >
+            </div>
+          </div>
+
+          <!-- Notes -->
           <div
-            class="text-[10px] sm:text-xs text-emerald-500/70 italic"
+            class="text-[10px] sm:text-xs italic"
             id="treatmentNotes"
+            style="color: rgba(160, 98, 42, 0.6);"
           ></div>
 
-          <!-- Action Buttons -->
-          <div class="flex gap-2 sm:gap-3 pt-1 sm:pt-2">
+          <!-- Actions -->
+          <div class="flex gap-2 sm:gap-3 pt-1">
             <button
               class="action-button secondary text-xs sm:text-sm px-3 sm:px-4 py-2"
               onclick="resetAnalysis()"
             >
-              <i class="fas fa-redo-alt mr-1"></i>
-              Analisis Ulang
+              <i class="fas fa-redo-alt mr-1"></i>Analisis Ulang
             </button>
           </div>
         </div>
@@ -263,5 +330,67 @@
   </div>
 </section>
 
+<!-- History & Retrain -->
+<section
+  class="container mx-auto px-3 sm:px-4 max-w-4xl mt-4 sm:mt-5 pb-8 sm:pb-10"
+>
+  <div class="glass p-4 sm:p-6 md:p-8 rounded-lg" style="border: 1px solid rgba(180,130,90,0.2);">
+    <div
+      class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 sm:mb-6"
+    >
+      <h3 class="text-xl sm:text-2xl font-bold" style="color: #a0622a;">
+        Riwayat Analisis Terakhir
+      </h3>
+      <button
+        onclick="clearHistory()"
+        class="text-xs uppercase tracking-widest font-bold transition"
+        style="color: #b85c3a;"
+        onmouseover="this.style.color='#7a2a1a'" onmouseout="this.style.color='#b85c3a'"
+      >
+        Hapus Semua Riwayat
+      </button>
+    </div>
+    <div class="overflow-x-auto -mx-4 sm:mx-0">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr
+            class="text-xs uppercase tracking-wider"
+            style="border-bottom: 1px solid rgba(180,130,90,0.2); color: #a08060;"
+          >
+            <th class="py-3 px-2 sm:px-4">Waktu</th>
+            <th class="py-3 px-2 sm:px-4">Foto</th>
+            <th class="py-3 px-2 sm:px-4">Penyakit</th>
+            <th class="py-3 px-2 sm:px-4 hidden sm:table-cell">Keparahan</th>
+            <th class="py-3 px-2 sm:px-4">Aksi</th>
+          </tr>
+        </thead>
+        <tbody
+          id="historyTableBody"
+          class="text-xs sm:text-sm"
+          style="color: #5c3a1e;"
+        ></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-6 sm:mt-8 flex justify-center px-4">
+    <button
+      onclick="startManualRetrain()"
+      class="group relative w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl overflow-hidden transition-all"
+      style="background: rgba(160,98,42,0.1); border: 1px solid rgba(160,98,42,0.4);"
+      onmouseover="this.style.background='#a0622a'; this.querySelector('span').style.color='#fff8ee'"
+      onmouseout="this.style.background='rgba(160,98,42,0.1)'; this.querySelector('span').style.color='#a0622a'"
+    >
+      <span
+        class="relative z-10 font-black tracking-widest uppercase text-sm sm:text-base"
+        style="color: #a0622a;"
+      >
+        Update Intelligence (Retrain)
+      </span>
+    </button>
+  </div>
+</section>
+
+<script src="/static/js/database.js"></script>
 <script src="/static/js/script.js"></script>
 {% endblock %}

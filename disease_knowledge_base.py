@@ -1,9 +1,7 @@
 """
-Disease Knowledge Base dengan variasi penanganan berdasarkan:
-- Tingkat keparahan (ringan, sedang, parah)
-- Kondisi lingkungan
-- Fase pertumbuhan tanaman
-- Pola penyebaran
+Disease Knowledge Base v2
+Perubahan: tambah fallback untuk penyakit tidak dikenal,
+           perbaikan mapping severity ke symptom_key.
 """
 
 DISEASE_INSIGHTS = {
@@ -44,7 +42,7 @@ DISEASE_INSIGHTS = {
             "Rotasi tanaman dengan palawija"
         ]
     },
-    
+
     "Brown Spot": {
         "name": "Bercak Coklat",
         "pathogen": "Bipolaris oryzae (Cochliobolus miyabeanus)",
@@ -82,7 +80,7 @@ DISEASE_INSIGHTS = {
             "Perbaiki drainase"
         ]
     },
-    
+
     "Healthy": {
         "name": "Tanaman Sehat",
         "pathogen": "Tidak ada patogen",
@@ -120,7 +118,7 @@ DISEASE_INSIGHTS = {
             "Penggunaan benih unggul"
         ]
     },
-    
+
     "Leaf Blast": {
         "name": "Blast Daun",
         "pathogen": "Pyricularia oryzae (Magnaporthe grisea)",
@@ -158,7 +156,7 @@ DISEASE_INSIGHTS = {
             "Perbaiki drainase"
         ]
     },
-    
+
     "Leaf Scald": {
         "name": "Luka Bakar Daun",
         "pathogen": "Microdochium oryzae (Rhynchosporium oryzae)",
@@ -196,7 +194,7 @@ DISEASE_INSIGHTS = {
             "Hindari luka mekanis"
         ]
     },
-    
+
     "Narrow Brown Spot": {
         "name": "Bercak Coklat Sempit",
         "pathogen": "Cercospora janseana (Sphaerulina oryzina)",
@@ -238,41 +236,71 @@ DISEASE_INSIGHTS = {
 
 
 def get_dynamic_recommendation(disease_name, severity_level, infection_percentage):
-    if disease_name not in DISEASE_INSIGHTS:
-        return None
-    
-    disease = DISEASE_INSIGHTS[disease_name]
-    
-    # Mapping Bahasa Indonesia ke Key Dictionary
+    """
+    Kembalikan rekomendasi berdasarkan nama penyakit, tingkat keparahan,
+    dan persentase infeksi.
+
+    Jika penyakit tidak ada di knowledge base, kembalikan rekomendasi generik.
+    """
+    # Coba exact match dulu, lalu partial match
+    disease = DISEASE_INSIGHTS.get(disease_name)
+    if disease is None:
+        # Coba partial match (case-insensitive)
+        for key in DISEASE_INSIGHTS:
+            if key.lower() in disease_name.lower() or disease_name.lower() in key.lower():
+                disease = DISEASE_INSIGHTS[key]
+                break
+
+    if disease is None:
+        # Fallback generik
+        return {
+            'disease_info': {
+                'name': disease_name,
+                'pathogen': 'Informasi tidak tersedia di knowledge base',
+                'type': 'tidak diketahui'
+            },
+            'symptoms': 'Lakukan pemeriksaan visual lebih lanjut',
+            'treatment': {
+                'short': 'Konsultasikan dengan penyuluh pertanian setempat',
+                'long': 'Isolasi tanaman yang diduga terinfeksi dan pantau perkembangannya',
+                'note': 'Ambil sampel daun untuk pemeriksaan laboratorium jika memungkinkan'
+            },
+            'prevention': [
+                'Jaga kebersihan lahan',
+                'Gunakan benih bersertifikat',
+                'Rotasi tanaman secara berkala'
+            ],
+            'special_note': ''
+        }
+
+    # Mapping severity ke symptom key
     severity_map = {
-        "Ringan": "early",
-        "Sedang": "mid",
-        "Parah": "severe"
+        'Ringan': 'early',
+        'Sedang': 'mid',
+        'Parah': 'severe'
     }
-    
-    # Ambil key yang sesuai, default ke 'early' jika tidak ketemu
-    symptom_key = severity_map.get(severity_level, "early")
-    
-    if severity_level == "Ringan" or infection_percentage < 15:
+    symptom_key = severity_map.get(severity_level, 'early')
+
+    # Pilih treatment berdasarkan severity + persentase
+    if severity_level == 'Ringan' or infection_percentage < 20:
         treatment = disease['treatment']['mild']
-    elif severity_level == "Sedang" or infection_percentage < 30:
+    elif severity_level == 'Sedang' or infection_percentage < 45:
         treatment = disease['treatment']['moderate']
     else:
         treatment = disease['treatment']['severe']
-    
+
     return {
         'disease_info': {
             'name': str(disease['name']),
             'pathogen': str(disease['pathogen']),
             'type': str(disease['type'])
         },
-        # GUNAKAN symptom_key DI SINI
-        'symptoms': str(disease['symptoms'][symptom_key]), 
+        'symptoms': str(disease['symptoms'][symptom_key]),
         'treatment': {
             'short': str(treatment['short']),
             'long': str(treatment['long']),
             'note': str(treatment.get('note', ''))
         },
         'prevention': list(disease['prevention']),
-        'special_note': "Tindakan diperlukan" if infection_percentage > 30 else ""
+        'special_note': 'Tindakan segera diperlukan!' if infection_percentage > 40 else ''
     }

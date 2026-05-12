@@ -1,34 +1,34 @@
 .card-bacterial {
-  --card-accent: #10b981; /* emerald */
-  --card-glow: rgba(16, 185, 129, 0.3);
+  --card-accent: #7a9e7e; /* sage green */
+  --card-glow: rgba(122, 158, 126, 0.25);
 }
 .card-brown-spot {
-  --card-accent: #b45309; /* brown */
-  --card-glow: rgba(180, 83, 9, 0.3);
+  --card-accent: #a0622a; /* warm brown */
+  --card-glow: rgba(160, 98, 42, 0.25);
 }
 .card-healthy {
-  --card-accent: #34d399; /* light emerald */
-  --card-glow: rgba(52, 211, 153, 0.3);
+  --card-accent: #8fb88f; /* soft sage */
+  --card-glow: rgba(143, 184, 143, 0.25);
 }
 .card-leaf-blast {
-  --card-accent: #dc2626; /* red */
-  --card-glow: rgba(220, 38, 38, 0.3);
+  --card-accent: #b85c3a; /* terracotta */
+  --card-glow: rgba(184, 92, 58, 0.25);
 }
 .card-leaf-scald {
-  --card-accent: #d97706; /* amber */
-  --card-glow: rgba(217, 119, 6, 0.3);
+  --card-accent: #c8965a; /* amber brown */
+  --card-glow: rgba(200, 150, 90, 0.25);
 }
 .card-narrow-brown {
-  --card-accent: #92400e; /* dark brown */
-  --card-glow: rgba(146, 64, 14, 0.3);
+  --card-accent: #7a4a28; /* dark brown */
+  --card-glow: rgba(122, 74, 40, 0.25);
 }
 
 /* Styling kartu encyclopedia */
 .encyclopedia-card {
-  background: rgba(17, 25, 22, 0.8);
+  background: rgba(255, 248, 238, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(180, 130, 90, 0.15);
   border-left: 4px solid var(--card-accent);
   transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
   position: relative;
@@ -45,21 +45,21 @@
 .card-icon {
   width: 50px;
   height: 50px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(180, 130, 90, 0.08);
   border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
   color: var(--card-accent);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(180, 130, 90, 0.15);
   transition: all 0.4s ease;
 }
 
 .encyclopedia-card:hover .card-icon {
   transform: rotate(360deg) scale(1.1);
   background: var(--card-accent);
-  color: black;
+  color: #fff8ee;
 }
 
 /* Badge status penyakit */
@@ -71,8 +71,8 @@
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(180, 130, 90, 0.08);
+  border: 1px solid rgba(180, 130, 90, 0.25);
   color: var(--card-accent);
 }
 
@@ -97,13 +97,13 @@
     var(--card-accent),
     transparent 70%
   );
-  opacity: 0.03;
+  opacity: 0.04;
   border-radius: 50%;
   transition: all 0.5s ease;
 }
 
 .encyclopedia-card:hover::after {
-  opacity: 0.08;
+  opacity: 0.1;
   transform: scale(1.5);
 }
 
@@ -122,8 +122,8 @@ h2 span::after {
   background: linear-gradient(
     90deg,
     transparent,
-    #10b981,
-    #f59e0b,
+    #a0622a,
+    #c8965a,
     transparent
   );
   border-radius: 3px;

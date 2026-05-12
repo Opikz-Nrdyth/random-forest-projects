@@ -23,8 +23,9 @@
       >
         <a
           href="/"
-          class="text-xl sm:text-2xl font-bold tracking-tight text-emerald-500"
-          >Foresta<span class="text-yellow-400">Rice</span></a
+          class="text-xl sm:text-2xl font-bold tracking-tight"
+          style="color: #a0622a;"
+          >Foresta<span style="color: #7a4a28;">Rice</span></a
         >
 
         <!-- Desktop Menu -->
@@ -33,17 +34,23 @@
         >
           <a
             href="/"
-            class="hover:text-emerald-400 transition whitespace-nowrap"
+            class="transition whitespace-nowrap"
+            style="color: #5c3a1e;"
+            onmouseover="this.style.color='#a0622a'" onmouseout="this.style.color='#5c3a1e'"
             >Platform</a
           >
           <a
             href="/about"
-            class="hover:text-emerald-400 transition whitespace-nowrap"
+            class="transition whitespace-nowrap"
+            style="color: #5c3a1e;"
+            onmouseover="this.style.color='#a0622a'" onmouseout="this.style.color='#5c3a1e'"
             >Encyclopedia</a
           >
           <a
             href="/lab"
-            class="bg-emerald-600 px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-white hover:bg-emerald-500 transition shadow-lg shadow-emerald-900/40 whitespace-nowrap"
+            class="px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-white transition shadow-lg whitespace-nowrap"
+            style="background: #a0622a;"
+            onmouseover="this.style.background='#c8965a'" onmouseout="this.style.background='#a0622a'"
             >Open Lab</a
           >
         </div>
@@ -51,7 +58,8 @@
         <!-- Mobile Menu Button -->
         <button
           id="menuBtn"
-          class="md:hidden text-emerald-400 hover:text-emerald-300 focus:outline-none text-2xl"
+          class="md:hidden focus:outline-none text-2xl"
+          style="color: #a0622a;"
         >
           <i class="fas fa-bars"></i>
         </button>
@@ -60,24 +68,34 @@
       <!-- Mobile Menu Dropdown -->
       <div
         id="mobileMenu"
-        class="hidden md:hidden glass border-t border-emerald-500/20 py-4 px-4"
+        class="hidden md:hidden glass border-t py-4 px-4"
+        style="border-color: rgba(160, 98, 42, 0.2);"
       >
         <div
           class="flex flex-col space-y-3 font-semibold text-sm uppercase tracking-wider"
         >
           <a
             href="/"
-            class="hover:text-emerald-400 transition py-2 px-3 rounded-lg hover:bg-emerald-500/10"
+            class="transition py-2 px-3 rounded-lg"
+            style="color: #5c3a1e;"
+            onmouseover="this.style.color='#a0622a'; this.style.background='rgba(160,98,42,0.08)'" 
+            onmouseout="this.style.color='#5c3a1e'; this.style.background=''"
             >Platform</a
           >
           <a
             href="/about"
-            class="hover:text-emerald-400 transition py-2 px-3 rounded-lg hover:bg-emerald-500/10"
+            class="transition py-2 px-3 rounded-lg"
+            style="color: #5c3a1e;"
+            onmouseover="this.style.color='#a0622a'; this.style.background='rgba(160,98,42,0.08)'" 
+            onmouseout="this.style.color='#5c3a1e'; this.style.background=''"
             >Encyclopedia</a
           >
           <a
             href="/lab"
-            class="bg-emerald-600/20 border border-emerald-500/50 py-2 px-3 rounded-lg text-emerald-400 hover:bg-emerald-500/30 transition text-center"
+            class="py-2 px-3 rounded-lg transition text-center"
+            style="background: rgba(160,98,42,0.12); border: 1px solid rgba(160,98,42,0.35); color: #a0622a;"
+            onmouseover="this.style.background='rgba(160,98,42,0.22)'" 
+            onmouseout="this.style.background='rgba(160,98,42,0.12)'"
             >Open Lab</a
           >
         </div>
@@ -115,7 +133,6 @@
       // Close menu when window is resized to desktop size
       window.addEventListener("resize", () => {
         if (window.innerWidth >= 768) {
-          // md breakpoint
           mobileMenu.classList.add("hidden");
           menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
           menuOpen = false;

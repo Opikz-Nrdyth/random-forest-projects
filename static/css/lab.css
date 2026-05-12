@@ -1,6 +1,6 @@
 .drop-zone {
-  border: 2px dashed rgba(75, 85, 99, 0.5);
-  background: rgba(0, 0, 0, 0.2);
+  border: 2px dashed rgba(160, 98, 42, 0.35);
+  background: rgba(255, 248, 238, 0.4);
   transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
   position: relative;
   z-index: 10;
@@ -9,10 +9,10 @@
 
 .drop-zone:hover,
 .drop-zone.drag-over {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.05);
+  border-color: #a0622a;
+  background: rgba(160, 98, 42, 0.07);
   transform: scale(1.02);
-  box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 30px rgba(160, 98, 42, 0.2);
 }
 
 .drop-zone.drag-over .drop-zone-icon {
@@ -32,22 +32,22 @@
 /* Icon drop zone */
 .drop-zone-icon {
   font-size: 4rem;
-  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.3));
+  filter: drop-shadow(0 0 20px rgba(160, 98, 42, 0.3));
   transition: all 0.3s ease;
 }
 
 /* Loading animation */
 .scanning-container {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(255, 248, 238, 0.5);
   border-radius: 1.5rem;
   padding: 2rem;
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(160, 98, 42, 0.2);
 }
 
 .scanning-bar {
   width: 100%;
   height: 4px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(180, 130, 90, 0.15);
   border-radius: 4px;
   overflow: hidden;
   position: relative;
@@ -55,14 +55,14 @@
 
 .scanning-progress {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #34d399, #10b981);
+  background: linear-gradient(90deg, #a0622a, #c8965a, #a0622a);
   background-size: 200% 100%;
   animation:
     gradient 2s linear infinite,
     progress 3s ease-in-out infinite;
   width: 0%;
   border-radius: 4px;
-  box-shadow: 0 0 20px #10b981;
+  box-shadow: 0 0 20px rgba(160, 98, 42, 0.4);
 }
 
 @keyframes gradient {
@@ -91,8 +91,8 @@
 
 .scanning-text {
   font-family: "Courier New", monospace;
-  color: #10b981;
-  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  color: #a0622a;
+  text-shadow: 0 0 10px rgba(160, 98, 42, 0.4);
   animation: blink 1.5s step-end infinite;
 }
 
@@ -113,25 +113,25 @@
   gap: 0.5rem;
   font-family: "Courier New", monospace;
   font-size: 0.9rem;
-  color: #9ca3af;
+  color: #7a5a3a;
 }
 
 .terminal-prompt {
-  color: #10b981;
+  color: #a0622a;
   font-weight: bold;
 }
 
 /* Result card */
 .result-card {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(255, 248, 238, 0.6);
   border-radius: 1.5rem;
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(180, 130, 90, 0.2);
   transition: all 0.3s ease;
 }
 
 .result-card:hover {
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: rgba(160, 98, 42, 0.4);
   transform: translateY(-2px);
 }
 
@@ -139,7 +139,7 @@
 .confidence-meter {
   width: 100%;
   height: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(180, 130, 90, 0.15);
   border-radius: 6px;
   overflow: hidden;
   margin-top: 0.5rem;
@@ -147,10 +147,10 @@
 
 .confidence-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f59e0b, #10b981);
+  background: linear-gradient(90deg, #c8965a, #a0622a);
   border-radius: 6px;
   transition: width 1s ease;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 10px rgba(160, 98, 42, 0.35);
 }
 
 /* Badge untuk jenis penyakit */
@@ -162,9 +162,9 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #10b981;
+  background: rgba(160, 98, 42, 0.1);
+  border: 1px solid rgba(160, 98, 42, 0.3);
+  color: #a0622a;
 }
 
 /* Tombol aksi */
@@ -180,24 +180,25 @@
 }
 
 .action-button.primary {
-  background: #10b981;
-  color: black;
+  background: #a0622a;
+  color: #fff8ee;
 }
 
 .action-button.primary:hover {
-  background: #34d399;
+  background: #c8965a;
   transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 30px rgba(160, 98, 42, 0.4);
 }
 
 .action-button.secondary {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(180, 130, 90, 0.08);
+  border-color: rgba(180, 130, 90, 0.25);
+  color: #5c3a1e;
 }
 
 .action-button.secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(180, 130, 90, 0.15);
+  border-color: rgba(160, 98, 42, 0.4);
 }
 
 /* Preview image dengan efek */
@@ -205,13 +206,13 @@
   position: relative;
   overflow: hidden;
   border-radius: 1.5rem;
-  border: 2px solid rgba(16, 185, 129, 0.2);
+  border: 2px solid rgba(160, 98, 42, 0.25);
   transition: all 0.3s ease;
 }
 
 .preview-container:hover {
-  border-color: #10b981;
-  box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+  border-color: #a0622a;
+  box-shadow: 0 0 30px rgba(160, 98, 42, 0.25);
 }
 
 .preview-container::after {
@@ -224,7 +225,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.1),
+    rgba(255, 240, 210, 0.15),
     transparent
   );
   animation: scan 3s infinite;
